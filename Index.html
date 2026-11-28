@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Star – Growth Journal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF9F0; --card:#FFFFFF; --ink:#2B2A33; --muted:#6E6C7A; --line:#EDE4D6;
+  --brand:#7C5CFC; --brand-soft:#EFEAFF; --accent:#FF8A5B;
+  --c-creativity:#E4572E; --c-academics:#2E86AB; --c-physical:#2F9E5B; --c-social:#D6336C;
+  --c-emotional:#8E5BD6; --c-curiosity:#E0A100; --c-discipline:#4A5D7A;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#1A1822; --card:#25222F; --ink:#F4F1FA; --muted:#A9A5B8; --line:#383446; --brand:#A590FF; --brand-soft:#2E2850;
+  --c-creativity:#FF7A59; --c-academics:#5BB5D9; --c-physical:#5FCB8A; --c-social:#F27BA6; --c-emotional:#B591F0; --c-curiosity:#F2C94C; --c-discipline:#8FA3C2;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;line-height:1.5}
+h1,h2,h3{font-family:'Fredoka','Nunito',sans-serif;margin:0;font-weight:600}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px 64px}
+header.hero{padding:28px 0 8px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.avatar{width:72px;height:72px;border-radius:50%;background:var(--brand-soft);display:grid;place-items:center;font-size:34px;overflow:hidden;flex:none;border:3px solid var(--brand)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.hero h1{font-size:30px}
+.hero .tag{color:var(--muted);margin:2px 0 0}
+.spacer{flex:1}
+nav.tabs{display:flex;gap:6px;margin:14px 0 18px;overflow-x:auto;padding-bottom:4px;border-bottom:1px solid var(--line)}
+nav.tabs button{font:inherit;font-weight:700;border:0;background:none;color:var(--muted);padding:10px 14px;border-radius:10px 10px 0 0;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent}
+nav.tabs button[aria-selected=true]{color:var(--brand);border-bottom-color:var(--brand)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;background:var(--brand);color:#fff}
+.btn.ghost{background:var(--brand-soft);color:var(--brand)}
+.btn.danger{background:none;color:#C0392B;padding:4px 8px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%}
+label{font-weight:700;font-size:13px;color:var(--muted);display:block;margin:10px 0 4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1;min-width:120px}
+.muted{color:var(--muted)}
+.banner{background:var(--brand-soft);border:1px solid var(--line);color:var(--ink);padding:10px 14px;border-radius:12px;margin:10px 0;font-size:14px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:16px}
+.photo{position:relative;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer}
+.photo img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.photo .cap{padding:8px 10px;font-size:13px}
+.photo .cap b{display:block}
+.photo .x{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.55);color:#fff;border:0;border-radius:8px;padding:2px 8px;cursor:pointer;font-size:12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;border:1px solid var(--line)}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.skillpick{display:flex;gap:6px;flex-wrap:wrap}
+.skillpick label{display:inline-flex;align-items:center;gap:6px;margin:0;padding:6px 10px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:13px;color:var(--ink)}
+.skillpick input{width:auto}
+.skillpick label:has(input:checked){background:var(--brand-soft);border-color:var(--brand)}
+.entry{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.entry:first-child{border-top:0}
+.entry .thumb{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none;background:var(--brand-soft)}
+.entry h3{font-size:17px}
+.stars{color:var(--c-curiosity);letter-spacing:1px}
+.empty{text-align:center;padding:40px 12px;color:var(--muted)}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;z-index:50;padding:16px}
+.lb.on{display:grid}
+.lb figure{margin:0;max-width:92vw;max-height:90vh;color:#fff;text-align:center}
+.lb img{max-width:92vw;max-height:78vh;border-radius:10px}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar>span{display:block;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.sk{display:grid;grid-template-columns:110px 1fr 56px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.rep h3{margin:18px 0 6px;font-size:18px}
+.rep ul{margin:6px 0;padding-left:20px}
+.rep li{margin:4px 0}
+.sugg{border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;background:var(--bg)}
+.sugg b{font-size:16px}
+.note{font-size:13px;color:var(--muted)}
+svg text{font-family:'Nunito',sans-serif}
+
+[hidden]{display:none!important}
+.landing{position:relative}
+.lhero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:28px 0 36px}
+@media(max-width:800px){.lhero{grid-template-columns:1fr;text-align:center}.lhero .ctas,.lhero .meta{justify-content:center}.lhero .frame{order:-1}}
+.lhero .hello{font-weight:700;color:var(--brand);letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.lhero h1{font-size:clamp(40px,8vw,72px);line-height:1.02;margin:6px 0 10px;background:linear-gradient(120deg,var(--brand),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lhero p.lead{font-size:18px;color:var(--muted);max-width:46ch;margin:0 0 18px}
+.lhero .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.lhero .ctas{display:flex;gap:10px;flex-wrap:wrap}
+.frame{position:relative;width:min(100%,380px);aspect-ratio:4/5;margin:0 auto}
+.frame::before{content:"";position:absolute;inset:14px -14px -14px 14px;border-radius:190px 190px 28px 28px;background:linear-gradient(160deg,var(--brand-soft),var(--accent));opacity:.9}
+.frame .pic{position:absolute;inset:0;border-radius:190px 190px 28px 28px;overflow:hidden;background:var(--brand-soft);border:4px solid var(--card);display:grid;place-items:center;text-align:center;box-shadow:0 18px 40px rgba(124,92,252,.25)}
+.frame .pic img{width:100%;height:100%;object-fit:cover}
+.frame .ph{padding:24px;color:var(--muted);font-weight:700}
+.frame .ph b{display:block;font-size:56px;margin-bottom:8px}
+.frame .edit{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);z-index:2;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.spark{position:absolute;color:var(--c-curiosity);animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.spark{animation:none}}
+.statrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:24px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stat b{display:block;font-family:'Fredoka',sans-serif;font-size:28px;color:var(--brand);line-height:1.1}
+.stat span{font-size:13px;color:var(--muted)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:24px}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);transition:transform .15s,border-color .15s}
+.fcard:hover{transform:translateY(-3px);border-color:var(--brand)}
+.fcard .em{font-size:30px}
+.fcard h3{font-size:18px;margin:6px 0 2px}
+.fcard p{margin:0;color:var(--muted);font-size:14px}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.strip img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;cursor:pointer;display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="avatar" id="avatar">⭐</div>
+    <div>
+      <h1 id="childName">Little Star</h1>
+      <p class="tag" id="childTag">A private growth journal</p>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn ghost" id="btnSettings" hidden>Profile settings</button>
+  </header>
+  <div id="banner"></div>
+  <nav class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-tab="home">🏠 Home</button>
+    <button role="tab" data-tab="gallery">📸 Gallery</button>
+    <button role="tab" data-tab="log">📝 Activities</button>
+    <button role="tab" data-tab="meeting">👩‍🏫 Teacher meeting</button>
+    <button role="tab" data-tab="insights">📊 Insights</button>
+    <button role="tab" data-tab="coach">🤖 AI Coach</button>
+  </nav>
+  <main id="view"></main>
+</div>
+<div class="lb" id="lb"><figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption><p><button class="btn ghost" id="lbClose">Close</button></p></figure></div>
+<dialog id="dlg" style="border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);max-width:460px;width:92vw"></dialog>
+
+<script>
+"use strict";
+/* ---------- constants ---------- */
+const SKILLS=[
+ {id:"creativity",name:"Creativity",hint:"drawing, music, storytelling, building"},
+ {id:"academics",name:"Learning",hint:"reading, numbers, school work"},
+ {id:"physical",name:"Physical",hint:"sports, dance, outdoor play"},
+ {id:"social",name:"Social",hint:"teamwork, friends, sharing"},
+ {id:"emotional",name:"Emotional",hint:"confidence, calm, empathy"},
+ {id:"curiosity",name:"Curiosity",hint:"asking why, exploring, experiments"},
+ {id:"discipline",name:"Focus & habits",hint:"routine, patience, finishing things"}
+];
+const SK=Object.fromEntries(SKILLS.map(s=>[s.id,s]));
+const colorOf=id=>`var(--c-${id})`;
+
+/* ---------- tiny helpers (no innerHTML with data) ---------- */
+function el(tag,attrs,...kids){
+  const n=document.createElement(tag);
+  for(const[k,v]of Object.entries(attrs||{})){
+    if(k==="class")n.className=v;
+    else if(k.startsWith("on"))n.addEventListener(k.slice(2),v);
+    else if(v===true)n.setAttribute(k,"");
+    else if(v!==false&&v!=null)n.setAttribute(k,v);
+  }
+  for(const c of kids.flat())if(c!=null&&c!==false)n.append(c.nodeType?c:document.createTextNode(String(c)));
+  return n;
+}
+const NS="http://www.w3.org/2000/svg";
+function sv(tag,attrs,...kids){
+  const n=document.createElementNS(NS,tag);
+  for(const[k,v]of Object.entries(attrs||{}))n.setAttribute(k,v);
+  for(const c of kids.flat())if(c!=null)n.append(c.nodeType?c:document.createTextNode(String(c)));
+  return n;
+}
+const $=s=>document.querySelector(s);
+const today=()=>new Date().toISOString().slice(0,10);
+const fmtDate=d=>{try{return new Date(d+"T12:00:00").toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}catch{return d}};
+const stars=n=>"★".repeat(n)+"☆".repeat(5-n);
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+
+/* ---------- data layer: db if available, memory otherwise ---------- */
+const state={profile:{},photos:[],acts:[],report:null,meeting:{asked:{},notes:{}},meetingMode:"top",canWrite:true,canUpload:true,persist:false,loaded:false,tab:"home",trendSkill:"creativity"};
+let store=null, assetsApi=null, sampleApi=null;
+const mem={profile:{},photos:new Map(),acts:new Map(),report:null};
+
+async function initCaps(){
+  try{store=await claude.use("db")}catch{store=null}
+  try{assetsApi=await claude.use("assets")}catch{assetsApi=null}
+  try{sampleApi=await claude.use("sample")}catch{sampleApi=null}
+  let user=null;try{user=await claude.use("user")}catch{}
+  state.persist=!!store;
+  state.canUpload=!!assetsApi;
+  if(user&&typeof user.can==="function"){try{const c=await user.can("data.write");if(c===false)state.canWrite=false}catch{}}
+  if(user&&typeof user.canEdit==="function"){try{state.isEditor=!!(await user.canEdit())}catch{}}
+  if(store){
+    let timer=setTimeout(()=>{if(!state.loaded){state.loaded=true;render();setBanner("Still trying to reach saved data… it may be out of date.")}},10000);
+    const done=()=>{clearTimeout(timer);state.loaded=true;setBanner("");render()};
+    const err=e=>{clearTimeout(timer);state.loaded=true;setBanner("Couldn't load saved data ("+(e&&e.code||"error")+").");render()};
+    store.doc("profile/main").onSnapshot(s=>{state.profile=s.exists?s.data():{};applyProfile();done()},err);
+    store.collection("photos").orderBy("ts","desc").limit(500).onSnapshot(s=>{state.photos=s.docs.map(d=>({id:d.id,...d.data()}));done()},err);
+    store.collection("activities").orderBy("date","desc").limit(1000).onSnapshot(s=>{state.acts=s.docs.map(d=>({id:d.id,...d.data()}));done()},err);
+    store.doc("meeting/main").onSnapshot(s=>{const d=s.exists?s.data():{};state.meeting={asked:d.asked||{},notes:d.notes||{}};if(state.tab==="meeting"&&!document.activeElement?.matches("textarea"))render()},err);
+    store.doc("reports/latest").onSnapshot(s=>{state.report=s.exists?s.data():null;if(state.tab==="coach")render()},err);
+  }else{
+    state.loaded=true;
+    setBanner("Preview mode: sign in to claude.ai to save photos and activities. Nothing is stored in this view.");
+    render();
+  }
+}
+async function savePhoto(p){
+  if(store){await store.collection("photos").doc(p.id).set(p)}
+  else{mem.photos.set(p.id,p);state.photos=[...mem.photos.values()].sort((a,b)=>b.ts-a.ts)}
+}
+async function delPhoto(p){
+  if(store){await store.doc("photos/"+p.id).delete()}
+  else{mem.photos.delete(p.id);state.photos=[...mem.photos.values()]}
+  if(assetsApi&&p.assetId){try{await assetsApi.delete(p.assetId)}catch{}}
+}
+async function saveAct(a){
+  if(store){await store.collection("activities").doc(a.id).set(a)}
+  else{mem.acts.set(a.id,a);state.acts=[...mem.acts.values()].sort((x,y)=>y.date.localeCompare(x.date))}
+}
+async function delAct(a){
+  if(store){await store.doc("activities/"+a.id).delete()}
+  else{mem.acts.delete(a.id);state.acts=[...mem.acts.values()]}
+}
+async function saveProfile(p){
+  if(store){await store.doc("profile/main").set(p)}
+  else{state.profile=p}
+  applyProfile();
+}
+async function saveReport(r){
+  if(store){await store.doc("reports/latest").set(r)}
+  state.report=r;
+}
+let meetingChain=Promise.resolve();
+function saveMeeting(){
+  meetingChain=meetingChain.then(async()=>{
+    if(store)await store.doc("meeting/main").set({asked:state.meeting.asked,notes:state.meeting.notes,ts:Date.now()});
+  }).catch(()=>{});
+  return meetingChain;
+}
+function setBanner(t){const b=$("#banner");b.replaceChildren();if(t)b.append(el("div",{class:"banner"},t))}
+
+/* ---------- profile ---------- */
+function ageYears(){
+  const b=state.profile.birthdate;if(!b)return null;
+  const d=new Date(b+"T12:00:00");if(isNaN(d))return null;
+  const now=new Date();let a=now.getFullYear()-d.getFullYear();
+  if(now<new Date(now.getFullYear(),d.getMonth(),d.getDate()))a--;
+  return a;
+}
+function applyProfile(){
+  $("#childName").textContent=state.profile.name||"Little Star";
+  $("#childTag").textContent=state.profile.tagline||"A private growth journal";
+  document.title=(state.profile.name||"Little Star")+" – Growth Journal";
+  const av=$("#avatar");av.replaceChildren();
+  if(state.profile.avatarId)av.append(el("img",{src:"/_blob/"+state.profile.avatarId,alt:""}));
+  else av.textContent="⭐";
+}
+function openSettings(){
+  const d=$("#dlg");d.replaceChildren();
+  const name=el("input",{value:state.profile.name||"",placeholder:"Her name or nickname",maxlength:40});
+  const tag=el("input",{value:state.profile.tagline||"",placeholder:"e.g. Our little explorer",maxlength:80});
+  const bd=el("input",{type:"date",value:state.profile.birthdate||"",max:today()});
+  const ints=el("input",{value:state.profile.interests||"",placeholder:"e.g. drawing, animals, swimming",maxlength:200});
+  const av=el("input",{type:"file",accept:"image/*"});
+  const msg=el("p",{class:"note"},"Tip: use a nickname rather than a full name, and keep the school name off this page.");
+  d.append(el("h2",{},"Profile settings"),
+    el("label",{},"Name / nickname"),name,
+    el("label",{},"Tagline"),tag,
+    el("label",{},"Birthday (used only to tailor ideas to her age)"),bd,
+    el("label",{},"Things she already loves"),ints,
+    state.canUpload?[el("label",{},"Profile picture"),av]:null,
+    msg,
+    el("div",{class:"row",style:"margin-top:14px"},
+      el("button",{class:"btn ghost",onclick:()=>d.close()},"Cancel"),
+      el("button",{class:"btn",onclick:async e=>{
+        e.target.disabled=true;
+        const p={...state.profile,name:name.value.trim(),tagline:tag.value.trim(),birthdate:bd.value,interests:ints.value.trim()};
+        try{
+          if(av.files[0]&&assetsApi){const r=await assetsApi.upload(await shrink(av.files[0],600));p.avatarId=r.id}
+          await saveProfile(p);d.close();render();
+        }catch(err){msg.textContent="Couldn't save: "+(err&&err.message||"error");e.target.disabled=false}
+      }},"Save")));
+  d.showModal();
+}
+
+/* ---------- image helpers ---------- */
+function shrink(file,max=1400){
+  return new Promise((res,rej)=>{
+    const url=URL.createObjectURL(file),img=new Image();
+    img.onload=()=>{
+      const r=Math.min(1,max/Math.max(img.width,img.height));
+      const c=document.createElement("canvas");c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(b=>b?res(b):rej(new Error("Image conversion failed")),"image/jpeg",.85);
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error("Couldn't read that image"))};
+    img.src=url;
+  });
+}
+const imgUrl=id=>"/_blob/"+id;
+
+/* ---------- analysis ---------- */
+function analyse(){
+  const out={};
+  for(const s of SKILLS)out[s.id]={n:0,perf:0,enj:0,mins:0};
+  for(const a of state.acts){
+    for(const k of a.skills||[]){const o=out[k];if(!o)continue;o.n++;o.perf+=a.performance||0;o.enj+=a.enjoyment||0;o.mins+=a.minutes||0}
+  }
+  for(const s of SKILLS){const o=out[s.id];o.perfAvg=o.n?o.perf/o.n:null;o.enjAvg=o.n?o.enj/o.n:null;o.score=o.n?Math.round(o.perfAvg*20):null;o.enjScore=o.n?Math.round(o.enjAvg*20):null}
+  const seen=SKILLS.filter(s=>out[s.id].n>0).sort((a,b)=>out[b.id].score-out[a.id].score);
+  return{by:out,seen,unseen:SKILLS.filter(s=>out[s.id].n===0)};
+}
+
+/* ---------- charts ---------- */
+function radar(an){
+  const W=360,H=340,cx=W/2,cy=H/2+4,R=116,n=SKILLS.length;
+  const svg=sv("svg",{viewBox:`0 0 ${W} ${H}`,width:"100%",role:"img","aria-label":"Radar chart of skill levels and enjoyment"});
+  const ang=i=>-Math.PI/2+i*2*Math.PI/n;
+  const pt=(i,v)=>[cx+Math.cos(ang(i))*R*v/100,cy+Math.sin(ang(i))*R*v/100];
+  for(const lv of[20,40,60,80,100]){
+    svg.append(sv("polygon",{points:SKILLS.map((_,i)=>pt(i,lv).join(",")).join(" "),fill:"none",stroke:"var(--line)","stroke-width":1}));
+  }
+  SKILLS.forEach((s,i)=>{
+    const[x,y]=pt(i,100);svg.append(sv("line",{x1:cx,y1:cy,x2:x,y2:y,stroke:"var(--line)"}));
+    const[lx,ly]=pt(i,122);
+    svg.append(sv("text",{x:lx,y:ly+4,"text-anchor":Math.abs(lx-cx)<8?"middle":lx>cx?"start":"end","font-size":12,"font-weight":700,fill:"var(--ink)"},s.name));
+  });
+  const poly=(key,color,dash)=>{
+    const pts=SKILLS.map((s,i)=>pt(i,an.by[s.id][key]??0));
+    svg.append(sv("polygon",{points:pts.map(p=>p.join(",")).join(" "),fill:color,"fill-opacity":dash?0:.18,stroke:color,"stroke-width":2.5,"stroke-dasharray":dash?"6 4":"none"}));
+    pts.forEach((p,i)=>{if(an.by[SKILLS[i].id].n)svg.append(sv("circle",{cx:p[0],cy:p[1],r:3.5,fill:color}))});
+  };
+  poly("enjScore","var(--accent)",true);
+  poly("score","var(--brand)",false);
+  return svg;
+}
+function trend(skillId){
+  const pts=state.acts.filter(a=>(a.skills||[]).includes(skillId)).sort((a,b)=>a.date.localeCompare(b.date));
+  const W=520,H=220,L=34,B=28,T=12,Rr=12;
+  const svg=sv("svg",{viewBox:`0 0 ${W} ${H}`,width:"100%",role:"img","aria-label":"Trend of ratings for "+SK[skillId].name});
+  for(let v=1;v<=5;v++){
+    const y=T+(H-T-B)*(1-(v-1)/4);
+    svg.append(sv("line",{x1:L,x2:W-Rr,y1:y,y2:y,stroke:"var(--line)"}));
+    svg.append(sv("text",{x:L-8,y:y+4,"text-anchor":"end","font-size":11,fill:"var(--muted)"},v));
+  }
+  if(!pts.length){svg.append(sv("text",{x:W/2,y:H/2,"text-anchor":"middle","font-size":14,fill:"var(--muted)"},"No activities logged for this area yet"));return svg}
+  const t0=new Date(pts[0].date).getTime(),t1=new Date(pts[pts.length-1].date).getTime();
+  const x=d=>pts.length===1||t1===t0?(L+W-Rr)/2:L+(W-Rr-L)*(new Date(d).getTime()-t0)/(t1-t0);
+  const y=v=>T+(H-T-B)*(1-(v-1)/4);
+  const col=colorOf(skillId);
+  svg.append(sv("polyline",{points:pts.map(p=>x(p.date)+","+y(p.performance||1)).join(" "),fill:"none",stroke:col,"stroke-width":2.5}));
+  pts.forEach(p=>{const c=sv("circle",{cx:x(p.date),cy:y(p.performance||1),r:4.5,fill:col,stroke:"var(--card)","stroke-width":2});c.append(sv("title",{},`${p.title} · ${fmtDate(p.date)} · ${p.performance}/5`));svg.append(c)});
+  svg.append(sv("text",{x:L,y:H-8,"font-size":11,fill:"var(--muted)"},fmtDate(pts[0].date)));
+  if(pts.length>1)svg.append(sv("text",{x:W-Rr,y:H-8,"text-anchor":"end","font-size":11,fill:"var(--muted)"},fmtDate(pts[pts.length-1].date)));
+  return svg;
+}
+
+/* ---------- landing page ---------- */
+function heroSrc(){return state.profile.heroId?imgUrl(state.profile.heroId):(state.heroLocal||null)}
+function renderHome(v){
+  const name=state.profile.name||"Our Little Star";
+  const age=ageYears();
+  const an=analyse();
+  const hours=Math.round(state.acts.reduce((t,a)=>t+(a.minutes||0),0)/60*10)/10;
+  const src=heroSrc();
+  const fileIn=el("input",{type:"file",accept:"image/*",hidden:true});
+  fileIn.addEventListener("change",async()=>{
+    const f=fileIn.files[0];if(!f)return;
+    try{
+      const blob=await shrink(f,1400);
+      if(assetsApi){const r=await assetsApi.upload(blob);await saveProfile({...state.profile,heroId:r.id})}
+      else{state.heroLocal=URL.createObjectURL(blob)}
+      render();
+    }catch(e){setBanner("Couldn't set the picture: "+(e&&e.message||"error"))}
+  });
+  const canPick=state.canWrite&&(state.canUpload||!state.persist);
+  const pic=el("div",{class:"pic"},src?el("img",{src,alt:"Display picture of "+name}):el("div",{class:"ph"},el("b",{},"⭐"),canPick?"Add her best display picture":"Her picture will appear here"));
+  const frame=el("div",{class:"frame"},
+    ["✦|-6px|8%|22px|0s","✦|88%|-14px|16px|1s","✦|102%|46%|26px|.5s","✦|-4%|72%|14px|1.6s"].map(t=>{const[c,l,tp,sz,dl]=t.split("|");return el("span",{class:"spark","aria-hidden":"true",style:`left:${l};top:${tp};font-size:${sz};animation-delay:${dl}`},c)}),
+    pic,
+    canPick?el("button",{class:"btn edit",onclick:()=>fileIn.click()},src?"Change display picture":"Upload display picture"):null,
+    fileIn);
+  const chips=[age!=null?`Age ${age}`:null,...(state.profile.interests||"").split(",").map(x=>x.trim()).filter(Boolean).slice(0,4)].filter(Boolean);
+  v.append(el("div",{class:"landing"},
+    el("section",{class:"lhero"},
+      el("div",{},
+        el("div",{class:"hello"},"Welcome to the world of"),
+        el("h1",{},name),
+        el("p",{class:"lead"},state.profile.tagline||"Every little moment, every big milestone, kept safe in one place."),
+        chips.length?el("div",{class:"meta"},chips.map(c=>el("span",{class:"chip"},c))):null,
+        el("div",{class:"ctas"},
+          el("button",{class:"btn",onclick:()=>setTab("gallery")},"See her photos"),
+          el("button",{class:"btn ghost",onclick:()=>setTab("insights")},"See her progress"))),
+      frame),
+    el("section",{class:"statrow"},
+      el("div",{class:"stat"},el("b",{},String(state.photos.length)),el("span",{},"memories saved")),
+      el("div",{class:"stat"},el("b",{},String(state.acts.length)),el("span",{},"activities logged")),
+      el("div",{class:"stat"},el("b",{},hours+" h"),el("span",{},"of learning & play")),
+      el("div",{class:"stat"},el("b",{},an.seen[0]?an.seen[0].name:"–"),el("span",{},"shining strength"))),
+    el("section",{class:"fgrid"},
+      [["📸","Gallery","Her photos and best moments","gallery"],
+       ["📝","Activities","Log what she does each day","log"],
+       ["👩‍🏫","Teacher meeting","Questions to ask, answers to keep","meeting"],
+       ["📊","Insights","Strengths map and progress charts","insights"],
+       ["🤖","AI Coach","Ideas and tips tailored to her","coach"]].map(([em,t,d,tab])=>
+        el("button",{class:"fcard",onclick:()=>setTab(tab)},el("div",{class:"em"},em),el("h3",{},t),el("p",{},d)))),
+    state.photos.length?el("section",{class:"card"},
+      el("div",{class:"row"},el("h2",{},"Recent memories"),el("div",{style:"text-align:right"},el("button",{class:"btn ghost",onclick:()=>setTab("gallery")},"See all"))),
+      el("div",{class:"strip",style:"margin-top:12px"},state.photos.slice(0,6).map(p=>{const u=p.assetId?imgUrl(p.assetId):p.local;return el("img",{src:u,alt:p.caption||"Memory",loading:"lazy",onclick:()=>openLb(u,p)})}))):null));
+}
+
+/* ---------- views ---------- */
+function view(){return $("#view")}
+function render(){
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===state.tab));
+  $("#btnSettings").hidden=!state.canWrite;
+  document.querySelector("header.hero").hidden=state.tab==="home";
+  const v=view();v.replaceChildren();
+  if(!state.loaded){v.append(el("div",{class:"empty"},"Loading…"));return}
+  ({home:renderHome,gallery:renderGallery,log:renderLog,meeting:renderMeeting,insights:renderInsights,coach:renderCoach}[state.tab]||renderGallery)(v);
+}
+
+function renderGallery(v){
+  const cap=el("input",{placeholder:"Caption (optional) – what was happening?",maxlength:120});
+  const dt=el("input",{type:"date",value:today(),max:today()});
+  const file=el("input",{type:"file",accept:"image/*",multiple:true});
+  const status=el("p",{class:"note"});
+  const btn=el("button",{class:"btn",onclick:async()=>{
+    if(!file.files.length){status.textContent="Choose one or more photos first.";return}
+    btn.disabled=true;let ok=0;
+    for(const f of file.files){
+      status.textContent=`Uploading ${ok+1} of ${file.files.length}…`;
+      try{
+        const blob=await shrink(f);
+        if(assetsApi){const r=await assetsApi.upload(blob);await savePhoto({id:uid(),assetId:r.id,caption:cap.value.trim(),date:dt.value||today(),ts:Date.now()+ok})}
+        else{await savePhoto({id:uid(),assetId:null,local:URL.createObjectURL(blob),caption:cap.value.trim(),date:dt.value||today(),ts:Date.now()+ok})}
+        ok++;
+      }catch(e){status.textContent="Couldn't upload one photo: "+(e&&e.message||"error");break}
+    }
+    btn.disabled=false;if(ok){file.value="";cap.value="";}
+    render();
+  }},"Upload photos");
+  if(state.canWrite){
+    v.append(el("div",{class:"card"},
+      el("h2",{},"Add photos"),
+      !state.canUpload&&state.persist?el("p",{class:"note"},"Photo uploads need editor access on this page. Ask the page owner to give you Editor access."):null,
+      el("div",{class:"row"},el("div",{},el("label",{},"Photos"),file),el("div",{},el("label",{},"Date"),dt)),
+      el("label",{},"Caption"),cap,
+      el("div",{style:"margin-top:12px"},btn),status));
+  }
+  if(!state.photos.length){v.append(el("div",{class:"empty"},"No photos yet. Add the first memory ✨"));return}
+  const g=el("div",{class:"gallery"});
+  for(const p of state.photos){
+    const src=p.assetId?imgUrl(p.assetId):p.local;
+    g.append(el("div",{class:"photo",onclick:()=>openLb(src,p)},
+      el("img",{src,alt:p.caption||"Photo from "+fmtDate(p.date),loading:"lazy"}),
+      state.canWrite?el("button",{class:"x",title:"Delete photo",onclick:async e=>{e.stopPropagation();if(await confirmBox("Delete this photo for good?")){await delPhoto(p);render()}}},"✕"):null,
+      el("div",{class:"cap"},p.caption?el("b",{},p.caption):null,fmtDate(p.date))));
+  }
+  v.append(g);
+}
+function openLb(src,p){$("#lbImg").src=src;$("#lbCap").textContent=(p.caption?p.caption+" · ":"")+fmtDate(p.date);$("#lb").classList.add("on")}
+$("#lbClose").onclick=()=>$("#lb").classList.remove("on");
+$("#lb").addEventListener("click",e=>{if(e.target.id==="lb")$("#lb").classList.remove("on")});
+function confirmBox(msg){
+  return new Promise(res=>{
+    const d=$("#dlg");d.replaceChildren(el("p",{},msg),el("div",{class:"row"},
+      el("button",{class:"btn ghost",onclick:()=>{d.close();res(false)}},"Cancel"),
+      el("button",{class:"btn",onclick:()=>{d.close();res(true)}},"Delete")));
+    d.showModal();
+  });
+}
+
+function renderLog(v){
+  if(state.canWrite){
+    const f={};
+    f.title=el("input",{placeholder:"e.g. Drew a rainbow dragon, Swim class, Read 2 chapters",maxlength:100});
+    f.date=el("input",{type:"date",value:today(),max:today()});
+    f.minutes=el("input",{type:"number",min:1,max:600,value:30});
+    f.perf=el("select",{},[5,4,3,2,1].map(n=>el("option",{value:n},`${n} – ${["","Needed lots of help","Getting started","Doing okay","Did really well","Amazing!"][n]}`)));
+    f.perf.value="3";
+    f.enj=el("select",{},[5,4,3,2,1].map(n=>el("option",{value:n},`${n} – ${["","Didn't enjoy it","Not much","Okay","Liked it","Loved it!"][n]}`)));
+    f.enj.value="4";
+    f.notes=el("textarea",{rows:3,placeholder:"What did you notice? Anything she found hard or was proud of? Teacher comments?",maxlength:600});
+    f.photo=el("input",{type:"file",accept:"image/*"});
+    const picks=SKILLS.map(s=>el("label",{title:s.hint},el("input",{type:"checkbox",value:s.id}),el("i",{style:`width:10px;height:10px;border-radius:50%;background:${colorOf(s.id)};display:inline-block`}),s.name));
+    const status=el("p",{class:"note"});
+    const btn=el("button",{class:"btn",onclick:async()=>{
+      const skills=picks.map(l=>l.querySelector("input")).filter(i=>i.checked).map(i=>i.value);
+      if(!f.title.value.trim()){status.textContent="Give the activity a name.";return}
+      if(!skills.length){status.textContent="Pick at least one skill area it builds.";return}
+      btn.disabled=true;status.textContent="Saving…";
+      try{
+        const a={id:uid(),title:f.title.value.trim(),date:f.date.value||today(),minutes:Math.max(1,+f.minutes.value||30),skills,performance:+f.perf.value,enjoyment:+f.enj.value,notes:f.notes.value.trim(),ts:Date.now()};
+        if(f.photo.files[0]&&assetsApi){const r=await assetsApi.upload(await shrink(f.photo.files[0],1000));a.photoId=r.id}
+        await saveAct(a);render();
+      }catch(e){status.textContent="Couldn't save: "+(e&&e.message||"error");btn.disabled=false}
+    }},"Save activity");
+    v.append(el("div",{class:"card"},
+      el("h2",{},"Log an activity"),
+      el("p",{class:"note"},"The AI coach learns from these entries. A few honest notes beat many perfect ones."),
+      el("label",{},"What did she do?"),f.title,
+      el("div",{class:"row"},el("div",{},el("label",{},"Date"),f.date),el("div",{},el("label",{},"Minutes"),f.minutes)),
+      el("div",{class:"row"},el("div",{},el("label",{},"How did it go?"),f.perf),el("div",{},el("label",{},"How much did she enjoy it?"),f.enj)),
+      el("label",{},"Skills it builds (pick any)"),el("div",{class:"skillpick"},picks),
+      el("label",{},"Notes"),f.notes,
+      state.canUpload?[el("label",{},"Photo (optional)"),f.photo]:null,
+      el("div",{style:"margin-top:12px"},btn),status));
+  }
+  const list=el("div",{class:"card",style:"margin-top:16px"},el("h2",{},"Activity history"));
+  if(!state.acts.length)list.append(el("div",{class:"empty"},"Nothing logged yet."));
+  for(const a of state.acts){
+    list.append(el("div",{class:"entry"},
+      a.photoId?el("img",{class:"thumb",src:imgUrl(a.photoId),alt:""}):null,
+      el("div",{style:"flex:1;min-width:0"},
+        el("h3",{},a.title),
+        el("div",{class:"note"},`${fmtDate(a.date)} · ${a.minutes} min · `,el("span",{class:"stars",title:"How it went"},stars(a.performance||0))," · ",el("span",{title:"Enjoyment"},"♥ "+(a.enjoyment||0)+"/5")),
+        el("div",{class:"chips",style:"margin:6px 0"},(a.skills||[]).map(k=>SK[k]?el("span",{class:"chip"},el("i",{style:`background:${colorOf(k)}`}),SK[k].name):null)),
+        a.notes?el("div",{},a.notes):null),
+      state.canWrite?el("button",{class:"btn danger",onclick:async()=>{if(await confirmBox("Delete this activity?")){await delAct(a);render()}}},"Delete"):null));
+  }
+  v.append(list);
+}
+
+function renderInsights(v){
+  if(!state.acts.length){v.append(el("div",{class:"empty"},"Log a few activities and the charts will appear here. 📊"));return}
+  const an=analyse();
+  const top=an.seen.slice(0,2),low=[...an.seen].reverse().slice(0,2).filter(s=>!top.includes(s));
+  v.append(el("div",{class:"grid2"},
+    el("div",{class:"card"},el("h2",{},"Strengths map"),
+      radar(an),
+      el("div",{class:"legend"},el("span",{},el("i",{style:"background:var(--brand)"}),"How it goes"),el("span",{},el("i",{style:"background:var(--accent)"}),"How much she enjoys it")),
+      el("p",{class:"note"},"Scores are the average rating (out of 100) from logged activities. They reflect what's been logged so far, not a fixed ability.")),
+    el("div",{class:"card"},el("h2",{},"Skill by skill"),
+      SKILLS.map(s=>{const o=an.by[s.id];return el("div",{class:"sk"},
+        el("span",{style:"font-weight:700"},s.name),
+        el("div",{class:"bar"},el("span",{style:`width:${o.score??0}%;background:${colorOf(s.id)}`})),
+        el("span",{class:"note"},o.n?`${o.score} · ${o.n}×`:"–"))}),
+      el("div",{style:"margin-top:14px"},
+        top.length?el("p",{},el("b","Shining: "),top.map(s=>s.name).join(", ")):null,
+        low.length?el("p",{},el("b","Room to grow: "),low.map(s=>s.name).join(", ")):null,
+        an.unseen.length?el("p",{},el("b","Not explored yet: "),an.unseen.map(s=>s.name).join(", ")):null))));
+  const sel=el("select",{onchange:e=>{state.trendSkill=e.target.value;render()}},SKILLS.map(s=>el("option",{value:s.id},s.name)));sel.value=state.trendSkill;
+  v.append(el("div",{class:"card",style:"margin-top:16px"},
+    el("div",{class:"row"},el("h2",{},"Progress over time"),el("div",{},sel)),
+    trend(state.trendSkill)));
+  // time mix last 30 days
+  const cutoff=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
+  const mins=Object.fromEntries(SKILLS.map(s=>[s.id,0]));
+  for(const a of state.acts)if(a.date>=cutoff)for(const k of a.skills||[])if(k in mins)mins[k]+=(a.minutes||0);
+  const mx=Math.max(1,...Object.values(mins));
+  v.append(el("div",{class:"card",style:"margin-top:16px"},el("h2",{},"Where her time went (last 30 days)"),
+    SKILLS.map(s=>el("div",{class:"sk"},el("span",{style:"font-weight:700"},s.name),
+      el("div",{class:"bar"},el("span",{style:`width:${mins[s.id]/mx*100}%;background:${colorOf(s.id)}`})),
+      el("span",{class:"note"},mins[s.id]+" min")))));
+}
+
+
+/* ---------- teacher meeting ---------- */
+const MEETING=[
+ {title:"Overall development and classroom performance",qs:[
+  "How is my child performing overall compared to the expected Senior KG level?",
+  "Is my child able to understand and follow classroom instructions independently?",
+  "Does my child actively participate in classroom activities?",
+  "Is my child confident while answering questions or speaking in front of the class?",
+  "What are my child's biggest strengths?",
+  "Which areas need more attention or improvement?"]},
+ {title:"Academic and learning progress",qs:[
+  {h:"English"},
+  "Can my child recognise and read simple words independently?",
+  "Is my child able to form simple sentences?",
+  "How is my child's pronunciation and vocabulary?",
+  "Can my child identify beginning, middle and ending sounds?",
+  {h:"Mathematics"},
+  "Is my child comfortable with numbers, counting and number recognition?",
+  "Can my child perform basic addition and subtraction?",
+  "Does my child understand concepts like greater/lesser, shapes, patterns and comparisons?",
+  "Is my child able to solve simple mathematical problems independently?",
+  {h:"Writing"},
+  "Is my child's handwriting and pencil grip appropriate for this age?",
+  "Can my child write alphabets, numbers and simple words independently?",
+  "Is my child able to complete written work within the given time?"]},
+ {title:"Social skills and behaviour",qs:[
+  "Does my child interact well with other children?",
+  "Does my child have friends and participate in group activities?",
+  "Does my child share toys and cooperate with classmates?",
+  "How does my child react when things don't go their way?",
+  "Does my child follow classroom rules and respect other children?",
+  "Have you noticed any behavioural concerns that we should address at home?"]},
+ {title:"Confidence and emotional development",qs:[
+  "Is my child comfortable expressing feelings and asking for help?",
+  "Does my child hesitate to answer questions even when they know the answer?",
+  "Is my child independent or does my child frequently seek assistance?",
+  "How does my child handle mistakes or difficult activities?",
+  "Does my child show curiosity and interest in learning new things?"]},
+ {title:"Independence and daily habits",qs:[
+  "Can my child manage basic tasks independently, such as eating, using the washroom and organising belongings?",
+  "Does my child take responsibility for keeping books and stationery organised?",
+  "Can my child complete assigned activities without constant reminders?",
+  "Is my child attentive throughout classroom sessions?"]},
+ {title:"Grade 1 readiness – very important",priority:true,qs:[
+  "Do you think my child is academically and emotionally ready for Grade 1?",
+  "What skills should my child develop before entering Grade 1?",
+  "Is my child able to sit, concentrate and complete tasks independently?",
+  "Is the reading and writing level appropriate for moving to Grade 1?",
+  "Are there any gaps in learning that we should address during the remaining school months?",
+  "What should we practise at home to make the transition to Grade 1 smoother?"]},
+ {title:"How parents can support learning at home",qs:[
+  "What activities would you recommend for improving my child's reading and communication skills?",
+  "How much time should we ideally spend on studies at home every day?",
+  "Are there any particular books, worksheets or learning activities you recommend?",
+  "Should we focus more on reading, writing, mathematics or communication?",
+  "What is one thing we can consistently work on at home to improve my child's overall development?"]}
+];
+const TOP12=[
+ "What are my child's biggest strengths?",
+ "Which areas need improvement?",
+ "Is my child performing at the expected Senior KG level?",
+ "How are my child's reading and writing skills?",
+ "How strong are my child's basic mathematical concepts?",
+ "Does my child actively participate in classroom activities?",
+ "Is my child confident while communicating with teachers and classmates?",
+ "Does my child interact and cooperate well with other children?",
+ "Is my child able to complete tasks independently?",
+ "Is my child ready academically and emotionally for Grade 1?",
+ "What specific skills should we focus on at home?",
+ "What improvements would you like to see over the next 2–3 months?"
+];
+const MQ={};
+MEETING.forEach((sec,si)=>{let n=0;sec.qs.forEach(q=>{if(typeof q==="string"){n++;MQ["s"+(si+1)+"-"+n]=q}})});
+TOP12.forEach((q,i)=>{MQ["t"+(i+1)]=q});
+
+function renderMeeting(v){
+  const top=state.meetingMode==="top";
+  const items=top?[{title:"Top 12 questions (short meeting)",qs:TOP12,pre:"t"}]:MEETING.map((s,i)=>({...s,pre:"s"+(i+1)+"-"}));
+  const ids=[];
+  items.forEach(sec=>{let n=0;sec.qs.forEach(q=>{if(typeof q==="string"){n++;ids.push(sec.pre+(top?"":"")+n)}})});
+  const asked=ids.filter(i=>state.meeting.asked[i]).length;
+  const modeBtn=(m,l)=>el("button",{class:"btn "+(state.meetingMode===m?"":"ghost"),onclick:()=>{state.meetingMode=m;render()}},l);
+  v.append(el("div",{class:"card"},
+    el("h2",{},"Parent–teacher meeting"),
+    el("p",{class:"note"},"Tick each question once asked and jot down the teacher's answer. Saved answers are also shared with the AI Coach, so its tips reflect what the teacher says."),
+    el("div",{class:"row"},modeBtn("top","Top 12 (short meeting)"),modeBtn("full","Full list (43 questions)")),
+    el("p",{style:"margin-top:10px"},el("b",{},`${asked} of ${ids.length} asked`))));
+  items.forEach(sec=>{
+    const card=el("div",{class:"card",style:"margin-top:16px"+(sec.priority?";border-color:var(--brand);border-width:2px":"")},
+      el("h2",{},sec.title),sec.priority?el("p",{class:"note"},"High priority: the most important questions before your child moves to Grade 1."):null);
+    let n=0;
+    sec.qs.forEach(q=>{
+      if(typeof q!=="string"){card.append(el("h3",{style:"margin:14px 0 2px;font-size:16px;color:var(--brand)"},q.h));return}
+      n++;const id=sec.pre+n;
+      const ta=el("textarea",{rows:2,placeholder:"Teacher's answer / my notes",maxlength:800,disabled:!state.canWrite});
+      ta.value=state.meeting.notes[id]||"";
+      ta.addEventListener("change",()=>{state.meeting.notes={...state.meeting.notes,[id]:ta.value.trim()};saveMeeting()});
+      const cb=el("input",{type:"checkbox",style:"width:auto;margin-top:4px",disabled:!state.canWrite});
+      cb.checked=!!state.meeting.asked[id];
+      cb.addEventListener("change",()=>{state.meeting.asked={...state.meeting.asked,[id]:cb.checked};saveMeeting();render()});
+      card.append(el("div",{class:"entry",style:"flex-direction:column;gap:6px"},
+        el("label",{style:"display:flex;gap:10px;align-items:flex-start;margin:0;color:var(--ink);font-size:15px"},cb,el("span",{style:cb.checked?"text-decoration:line-through;opacity:.7":""},q)),ta));
+    });
+    v.append(card);
+  });
+}
+
+/* ---------- AI coach ---------- */
+function buildPrompt(focus){
+  const an=analyse(),age=ageYears();
+  const skillLines=SKILLS.map(s=>{const o=an.by[s.id];return `${s.name}: ${o.n?`${o.score}/100 avg rating over ${o.n} activities, enjoyment ${o.enjScore}/100, ${o.mins} min total`:"no activities logged"}`}).join("\n");
+  const teacherLines=Object.entries(state.meeting.notes).filter(([k,t])=>t&&MQ[k]).slice(0,40).map(([k,t])=>`Q: ${MQ[k]}\nA: ${String(t).slice(0,300)}`).join("\n");
+  const recent=state.acts.slice(0,40).map(a=>`- ${a.date} | ${a.title} | ${a.minutes} min | skills: ${(a.skills||[]).map(k=>SK[k]?.name).join("/")} | went ${a.performance}/5, enjoyed ${a.enjoyment}/5${a.notes?" | notes: "+a.notes.slice(0,200):""}`).join("\n");
+  return `You are a warm, practical child-development coach helping a parent. Use ONLY the data below. Write for the parent.
+Child: ${state.profile.name||"the child"}${age!=null?`, age ${age}`:" (age not given; assume early primary school)"}.
+Interests the parent listed: ${state.profile.interests||"not given"}.
+Focus requested: ${focus}
+
+Teacher feedback (from parent-teacher meeting, treat as reliable and reconcile with the log):
+${teacherLines||"(none recorded)"}
+
+Skill summary:
+${skillLines}
+
+Recent activities (newest first):
+${recent||"(none)"}
+
+Rules:
+- Strengths-based, encouraging, age-appropriate, low-cost activities that can be done at home or locally.
+- Describe interests and developing areas. Do NOT predict her career or future achievements, do NOT diagnose, do NOT compare her with other children, no medical claims.
+- If data is thin (fewer than ~5 activities), say so honestly and keep conclusions tentative.
+- Base every strength/growth claim on the logged data; mention which entries support it.
+- Skills for tags must be one of: ${SKILLS.map(s=>s.id).join(", ")}.
+
+Return ONLY JSON with this shape:
+{"summary":"2-3 sentence overview","confidence":"low|medium|high","strengths":[{"skill":"id","detail":"what the data shows"}],"growth_areas":[{"skill":"id","detail":"gentle framing + why"}],"suggested_activities":[{"title":"","skill":"id","why":"","how":"simple how-to for the parent","frequency":"e.g. 2x per week, 20 min"}],"improvement_tips":["practical tip for the parent"],"week_plan":[{"day":"Mon","activity":""}],"watch_for":"one thing for the parent to observe next"}
+Give 3-5 strengths-or-growth items total, 4-6 suggested_activities, 4-6 tips, and a 7-day week_plan that mixes active play, creative time, quiet focus and social time.`;
+}
+function renderCoach(v){
+  if(!sampleApi){v.append(el("div",{class:"card"},el("h2",{},"AI Coach"),el("p",{},"The AI coach isn't available in this view. Open the page signed in to claude.ai to use it.")));return}
+  const focus=el("select",{},[
+    ["a balanced overview: strengths, areas to grow, and what to try next","Full overview"],
+    ["activity ideas that build on her strongest interests","Ideas from her interests"],
+    ["gentle ways to build her weaker areas without pressure","Build weaker areas"],
+    ["a simple, realistic plan for the coming week","Plan my week"]
+  ].map(([val,l])=>el("option",{value:val},l)));
+  const status=el("p",{class:"note"});
+  const btn=el("button",{class:"btn",onclick:async()=>{
+    if(!state.acts.length){status.textContent="Log at least one activity first.";return}
+    btn.disabled=true;status.textContent="Thinking… this takes about 20 seconds.";
+    try{
+      const r=await sampleApi.json(buildPrompt(focus.value),{modelTier:"default",cache:false});
+      if(!r||typeof r!=="object")throw new Error("Unexpected answer, please try again.");
+      const rep={ts:Date.now(),focus:focus.options[focus.selectedIndex].text,data:r,actCount:state.acts.length};
+      if(state.canWrite)await saveReport(rep);else state.report=rep;
+      status.textContent="";render();
+    }catch(e){status.textContent="Couldn't generate: "+(e&&e.code==="rate_limited"?"too many requests, try again in a minute.":e&&e.message||"error");btn.disabled=false}
+  }},"Ask the coach");
+  v.append(el("div",{class:"card"},
+    el("h2",{},"AI Coach"),
+    el("p",{class:"note"},"Reads the activity log and suggests ideas and tips. It describes interests and developing areas, not fixed ability or future outcomes, and it's a coaching aid, not professional advice."),
+    el("label",{},"What would you like?"),focus,
+    el("div",{style:"margin-top:12px"},btn),status));
+  const r=state.report;
+  if(!r||!r.data)return;
+  const d=r.data,box=el("div",{class:"card rep",style:"margin-top:16px"});
+  box.append(el("h2",{},"Latest coaching report"),
+    el("p",{class:"note"},`${r.focus} · ${new Date(r.ts).toLocaleString()} · based on ${r.actCount} activities${d.confidence?" · confidence: "+d.confidence:""}`),
+    el("p",{},String(d.summary||"")));
+  const sec=(title,items,fn)=>{if(!Array.isArray(items)||!items.length)return;box.append(el("h3",{},title),...items.map(fn))};
+  const tag=k=>SK[k]?el("span",{class:"chip",style:"margin-right:6px"},el("i",{style:`background:${colorOf(k)}`}),SK[k].name):null;
+  sec("Strengths",d.strengths,x=>el("p",{},tag(x.skill),String(x.detail||"")));
+  sec("Areas to nurture",d.growth_areas,x=>el("p",{},tag(x.skill),String(x.detail||"")));
+  sec("Activities to try",d.suggested_activities,x=>el("div",{class:"sugg"},el("b",{},String(x.title||"")+" "),tag(x.skill),el("div",{},String(x.why||"")),el("div",{class:"note"},"How: "+String(x.how||"")),el("div",{class:"note"},"How often: "+String(x.frequency||""))));
+  if(Array.isArray(d.improvement_tips)&&d.improvement_tips.length)box.append(el("h3",{},"Tips for you"),el("ul",{},d.improvement_tips.map(t=>el("li",{},String(t)))));
+  if(Array.isArray(d.week_plan)&&d.week_plan.length)box.append(el("h3",{},"A gentle week"),el("ul",{},d.week_plan.map(x=>el("li",{},el("b",{},String(x.day||"")+": "),String(x.activity||"")))));
+  if(d.watch_for)box.append(el("h3",{},"Watch for next"),el("p",{},String(d.watch_for)));
+  v.append(box);
+}
+
+/* ---------- boot ---------- */
+function setTab(t){state.tab=t;history.replaceState(null,"","#"+t);render();window.scrollTo(0,0)}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+$("#btnSettings").onclick=openSettings;
+const h=location.hash.slice(1);if(["home","gallery","log","meeting","insights","coach"].includes(h))state.tab=h;
+window.addEventListener("hashchange",()=>{const x=location.hash.slice(1);if(["home","gallery","log","meeting","insights","coach"].includes(x)){state.tab=x;render()}});
+render();
+initCaps();
+</script>
+</body>
+</html>
